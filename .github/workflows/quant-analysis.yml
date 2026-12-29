@@ -1,0 +1,31 @@
+name: Quant analysis
+
+on:
+  push:
+    branches:
+      - project/spy-volatility-forecast
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  volatility-forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run volatility analysis
+        run: python src/volatility_forecast.py --ticker SPY --start 2005-01-01
+      - name: Upload metrics and chart
+        uses: actions/upload-artifact@v4
+        with:
+          name: volatility-forecast-results
+          path: outputs/
+          retention-days: 14

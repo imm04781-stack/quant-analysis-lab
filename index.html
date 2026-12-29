@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quantitative analysis portfolio featuring reproducible financial data work and out-of-sample model evaluation.">
+  <title>Quantitative Analysis Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Quant Analysis Portfolio home">QA<span>/</span>LAB</a>
+    <nav aria-label="Main navigation">
+      <a href="#research">Research</a>
+      <a href="#method">Method</a>
+      <a href="#next">Next steps</a>
+      <a class="nav-link" href="https://github.com/imm04781-stack/quant-analysis-lab">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> QUANTITATIVE ANALYSIS PORTFOLIO</p>
+        <h1>Ask a clear question.<br><em>Test it with data.</em></h1>
+        <p class="hero-intro">Reproducible research, time-aware model evaluation, and results explained with care.</p>
+        <a class="button" href="#research">Explore the first project <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="hero-note" aria-label="Project focus">
+        <p class="note-label">CURRENT STUDY</p>
+        <p class="note-title">SPY volatility forecast</p>
+        <p class="note-copy">Can lagged market data improve a five-session volatility forecast?</p>
+        <div class="note-rule"></div>
+        <p class="note-foot">Python · pandas · scikit-learn</p>
+      </aside>
+      <div class="hero-index" aria-hidden="true">01<br>—<br>01</div>
+    </section>
+
+    <section class="section research" id="research">
+      <div class="section-heading">
+        <p class="eyebrow">01 / FEATURED RESEARCH</p>
+        <h2>Forecasting realized volatility</h2>
+        <p class="section-lede">A walk-forward comparison of a regularized regression model with a simple historical-volatility baseline.</p>
+      </div>
+
+      <div class="question-card">
+        <span class="question-mark" aria-hidden="true">?</span>
+        <div>
+          <p class="card-label">RESEARCH QUESTION</p>
+          <p class="question">Do recent returns, volatility, momentum, and volume help forecast the next five trading sessions’ realized volatility?</p>
+        </div>
+      </div>
+
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">OUT-OF-FOLD RESULTS</p>
+          <h3>Ridge improved on the baseline in this run.</h3>
+        </div>
+        <p class="run-meta">SPY · 4,555 forecasts<br>2008-11-17 to 2026-12-28</p>
+      </div>
+
+      <table class="metrics">
+        <caption class="visually-hidden">Out-of-fold forecast metrics</caption>
+        <thead>
+          <tr><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">RMSE</th><th scope="col">R²</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">20-session baseline</th><td>0.05854</td><td>0.09161</td><td>0.303</td></tr>
+          <tr class="best"><th scope="row">Ridge regression</th><td>0.04981</td><td>0.07733</td><td>0.504</td></tr>
+        </tbody>
+      </table>
+      <p class="metric-caption">MAE and RMSE are in annualized volatility units. Ridge reduced MAE by 14.9% and RMSE by 15.6% on these held-out forecasts.</p>
+
+      <div class="project-links">
+        <a href="https://github.com/imm04781-stack/quant-analysis-lab/tree/project/spy-volatility-forecast">Read the code <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/imm04781-stack/quant-analysis-lab/actions/runs/52634845776">View the run and chart artifact <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/imm04781-stack/quant-analysis-lab/pull/1">Review the project changes <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section method" id="method">
+      <div class="section-heading">
+        <p class="eyebrow">02 / HOW IT WAS TESTED</p>
+        <h2>Keep the timeline honest.</h2>
+        <p class="section-lede">The target looks five sessions ahead. Every feature stops at the forecast date, and training folds are separated from test folds by a five-session gap.</p>
+      </div>
+      <div class="method-grid">
+        <article class="method-card">
+          <span class="step-number">A</span>
+          <h3>Data</h3>
+          <p>Adjusted daily SPY prices and volume, downloaded at run time with yfinance. No market data is committed to the repository.</p>
+        </article>
+        <article class="method-card">
+          <span class="step-number">B</span>
+          <h3>Forecasts</h3>
+          <p>Standardized Ridge regression uses lagged returns, rolling volatility, momentum, and volume change. The baseline is trailing 20-session volatility.</p>
+        </article>
+        <article class="method-card">
+          <span class="step-number">C</span>
+          <h3>Evaluation</h3>
+          <p>Five expanding-window folds produce held-out predictions. MAE, RMSE, and R² summarize forecast error and fit.</p>
+        </article>
+      </div>
+      <div class="caution">
+        <span aria-hidden="true">↗</span>
+        <p><strong>Interpret with care.</strong> This is one historical evaluation. A better score here does not prove a persistent or tradable edge.</p>
+      </div>
+    </section>
+
+    <section class="section next" id="next">
+      <div class="section-heading">
+        <p class="eyebrow">03 / WHAT COMES NEXT</p>
+        <h2>Build evidence one check at a time.</h2>
+      </div>
+      <div class="next-list">
+        <p><span>01</span> Compare with additional volatility baselines, including a GARCH model.</p>
+        <p><span>02</span> Check performance across market regimes and alternative test windows.</p>
+        <p><span>03</span> Document data quality, sensitivity, and uncertainty before drawing conclusions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="#top">QA<span>/</span>LAB</a>
+    <p>Built for transparent, reproducible quantitative work.</p>
+    <a href="https://github.com/imm04781-stack">GitHub profile ↗</a>
+  </footer>
+</body>
+</html>

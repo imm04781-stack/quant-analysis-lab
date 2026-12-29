@@ -60,11 +60,16 @@
         <p class="run-meta">SPY · 4,555 forecasts<br>2008-11-17 to 2026-12-28</p>
       </div>
 
-      <div class="metrics" role="group" aria-label="Out-of-fold forecast metrics">
-        <div class="metric metric-head"><span>MODEL</span><span>MAE</span><span>RMSE</span><span>R²</span></div>
-        <div class="metric"><span class="model-name">20-session baseline</span><span>0.05854</span><span>0.09161</span><span>0.303</span></div>
-        <div class="metric best"><span class="model-name">Ridge regression</span><span>0.04981</span><span>0.07733</span><span>0.504</span></div>
-      </div>
+      <table class="metrics">
+        <caption class="visually-hidden">Out-of-fold forecast metrics</caption>
+        <thead>
+          <tr><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">RMSE</th><th scope="col">R²</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">20-session baseline</th><td>0.05854</td><td>0.09161</td><td>0.303</td></tr>
+          <tr class="best"><th scope="row">Ridge regression</th><td>0.04981</td><td>0.07733</td><td>0.504</td></tr>
+        </tbody>
+      </table>
       <p class="metric-caption">MAE and RMSE are in annualized volatility units. Ridge reduced MAE by 14.9% and RMSE by 15.6% on these held-out forecasts.</p>
 
       <div class="project-links">

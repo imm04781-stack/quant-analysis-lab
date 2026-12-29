@@ -1,6 +1,8 @@
-# Quant Analysis Lab
+# Quantitative Analysis Portfolio
 
-Reproducible quantitative analysis projects with clear questions, documented methods, and honest out-of-sample evaluation.
+A public portfolio of reproducible quantitative research, with clear questions, documented methods, and honest out-of-sample evaluation.
+
+The portfolio homepage is `index.html`, styled with `styles.css`. To publish it with GitHub Pages after merging the portfolio PR, open **Settings → Pages**, choose **Deploy from a branch**, then select **main** and **/(root)**.
 
 ## Project 1: Forecasting short-term realized volatility
 
